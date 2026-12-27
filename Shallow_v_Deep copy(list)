@@ -1,0 +1,45 @@
+#Shallow copied list - Create a new list object
+
+my_list = [99,8,6,100,2,38]
+# shallow_copy_1 = my_list.copy()
+# print(f"Original list:{my_list}")
+# print(f"Copied list 1:{shallow_copy_1}")
+
+#Shallow copy 2
+# shallow_copy_2 = list(my_list)
+# print(f"Copied list 2:{shallow_copy_2}")
+
+#Shallow copy 3
+# shallow_copy_3 = my_list[:]
+# print(f"Original list:{my_list}")
+# print(f"Copied list 3:{shallow_copy_3}")
+
+#Difference between shallow copied and deep copied list.
+A shallow copy duplicates only the outer list while sharing references to nested items,
+whereas a deep copy creates a completely independent duplicate of the list and every nested object inside it.
+
+
+Feature	                 Shallow Copy                       	vs                             Deep Copy
+Outer List        	Creates a new list object.	                                       Creates a new list object.
+Nested Objects 	Copies references (points to the same inner objects).	                 Recursively duplicates all inner objects.
+Effect of Nested Changes 	Modifying a nested item changes both lists.	                 Modifying a nested item affects only the modified list.
+Effect of Top-Level Changes 	Adding or removing outer items affects only that list.	  Adding or removing outer items affects only that list.
+Speed & Memory        	Faster and uses less memory.	                                   Slower and uses more memory.
+
+import copy
+my_list=[[1,2],[3,4]]
+print(f"Original list:{my_list}")
+shallow_copy_1 = my_list.copy()
+print(f"Shallow copy:{shallow_copy_1}")
+
+print(f"\n After append to shallow copy")
+shallow_copy_1[0].append(5)
+print(f"original list-{my_list}")
+print(f"\n shallow copy-{shallow_copy_1}")
+
+print(f"\n After append to deep copy")
+deep_copy_1 = copy.deepcopy(my_list)
+deep_copy_1[0].append(5)
+print(f"Original list after append:{my_list}")
+print(f"Deep copied list :{deep_copy_1}")
+
