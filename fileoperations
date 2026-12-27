@@ -70,5 +70,23 @@ file_path.write_text("Hello, this is a sample text!", encoding="utf-8")
 print (file_path)
 print(file_path.read_text())
 
+# def file_operations(filename: str):
+#     with open(filename,'w') as filer:
+#         filer.write("This file has been written using Python!!")
+#         return filer
+        
+
+#from pathlib import Path
+
+# output_path = Path(__file__).resolve().parent / "test_file.txt"
+# file_operations(str(output_path))
+
+Here is a step-by-step breakdown of how it works using Python's built-in pathlib module:
+• __file__: A special variable that holds the path to the current Python script.
+Path(__file__): Wraps that string path into a Path object, giving it object-oriented path methods.
+.resolve(): Converts the path into a strict, absolute path (e.g., /Users/name/project/script.py), resolving any relative paths (like ../) or symbolic links.
+.parent: Grabs the directory containing the script (e.g., /Users/name/project).
+/ "test_file.txt": Uses the overloaded / operator to safely append the filename using the correct directory separator for your operating system
+
 
 
