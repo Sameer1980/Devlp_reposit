@@ -239,3 +239,14 @@ del hello
 #
 # for item in gencomp:
 #     print (item)
+
+total_even = sum(x for x in range(10) if x % 2 == 0)
+print(total_even)
+
+labels = ("even" if x % 2 == 0 else "odd" for x in range(4))
+print(next(labels))
+print(next(labels))
+print(next(labels))
+print(next(labels))
+#print(next(labels))
+
