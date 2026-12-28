@@ -98,7 +98,9 @@ del hello
 
 # my_func()
 # When we call the decorated function(my_func()) , this is passed as an argument to the decorator(my_decorator) which contains a wrapper function(wrapper).
-# The wrapper modifies the original function , adds some functionalities and is returned as an object rather than executed immediately to the caller(my_func) 
+# The wrapper modifies the original function , adds some functionalities and is returned as an object rather than executed immediately to the caller(my_func).
+# So two things are happening here - 1) decorator(my_decorator) accepting another function(my_func) as parameter, 2)decorator(my_decorator) returning another
+# function(wrapper) as an object to the caller(my_func).
 
 #GENERATORS
 # Generator function allows us to write a function that can send back a value and then later resume
