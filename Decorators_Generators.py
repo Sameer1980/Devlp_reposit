@@ -84,33 +84,21 @@ del hello
 
 # DECORATOR (USES BOTH THE ABOVE FEATURES - FUNCTION RETURNING A FUNCTION & FUNCTION PASSED AS PARAMETER.
 #1)
-# def new_decorator(original_func):
-#     def wrap_func():
-#         print ("Some extra code before the original function")
-#         original_func()
-#         print ("Some extra code after the original function!")
-#
-#     return wrap_func
+# def my_decorator(original_func):
+#     def wrapper():
+#      print ("Some extra code before the original function")
+#      original_func()
+#      print ("Some extra code after the original function!")
 
-# def func_needs_decorator():
+#     return wrapper /* wrapper is returned as an object rather than executed immediately.*/
+
+# @my_decorator
+# def my_func():
 #     print ("I want to be decorated!!")
 
-#func_needs_decorator()
-
-#new_decorator(func_needs_decorator)
-#print (type(decorated_func))
-#decorated_func
-
-#2) A Better way !!
-
-# @new_decorator
-# def func_needs_decorator():
-#     print ("I want to be decorated!!")
-#
-# print (type(func_needs_decorator))
-# func_needs_decorator()
-
-# When we call the decorated function actually the wrapper function executes !!
+# my_func()
+# When we call the decorated function(my_func()) , this is passed as an argument to the decorator(my_decorator) which contains a wrapper function(wrapper).
+# The wrapper modifies the original function , adds some functionalities and is returned as an object rather than executed immediately to the caller(my_func) 
 
 #GENERATORS
 # Generator function allows us to write a function that can send back a value and then later resume
