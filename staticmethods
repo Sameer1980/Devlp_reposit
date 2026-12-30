@@ -20,6 +20,11 @@ class MathUtility:
     def add(a, b):
         """Add two numbers."""
         return a + b
+
+    @staticmethod
+    def subtract(a,b):
+        """Substract two numbers."""
+        return a - b
     
     @staticmethod
     def multiply(a, b):
@@ -49,7 +54,7 @@ class StringHelper:
     @staticmethod
     def is_palindrome(text):
         """Check if a string is a palindrome."""
-        cleaned = text.lower().replace(" ", "")
+        cleaned = "".join(char.lower() for char in text if char.isalnum())
         return cleaned == cleaned[::-1]
 
 
